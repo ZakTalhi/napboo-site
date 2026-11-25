@@ -4,10 +4,18 @@ Napboo's public pages: the home page and the account-deletion page that Google
 Play and the App Store ask for. Plain HTML and one stylesheet in `public/`, with
 no build step, no scripts, and no fonts or trackers from anywhere else.
 
+The look is the app's "Cradle" design (`flutter-apps`,
+`apps/Napboo/docs/decisions/0009-cradle-design-system.md`): `site.css` holds its
+tokens by day and by night. The two fonts in `public/fonts/` are the app's, under
+the SIL Open Font License beside them. `moon-day.svg` and `moon-night.svg` are the
+app's welcome picture (`moon_picture.dart`), and the icons come from its
+`assets/branding/`.
+
 - `public/index.html`: home
 - `public/delete-account.html`: how to delete an account, and what is deleted
   (served at `/delete-account`)
 - `public/404.html`: page not found
+- `public/_headers`: how long browsers may keep the fonts (30 days)
 
 **Hosting.** A Cloudflare Worker named `napboo` with no script, set up by
 `wrangler.jsonc`, serves `public/` as static assets. Workers Builds deploys it on

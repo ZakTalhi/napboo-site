@@ -5,45 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Napboo, the baby tracker for the whole family</title>
 <meta name="description" content="Log sleep, feeds and nappies in a second, share the night with everyone who looks after your baby, and keep going with no signal.">
-<meta name="theme-color" content="#FE9947">
+<meta name="theme-color" content="#FBF8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141217" media="(prefers-color-scheme: dark)">
 <link rel="alternate" hreflang="en-GB" href="https://napboo.co.uk/">
 <link rel="alternate" hreflang="en" href="https://napboo.com/">
 <link rel="alternate" hreflang="x-default" href="https://napboo.com/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="/fonts/wix-madefor-display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="./"><img src="icon-192.png" alt="" width="36" height="36">Napboo</a>
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="38" height="38">Napboo</a>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <h1>The baby tracker for the whole family.</h1>
-    <p class="lede">Log sleep, feeds and nappies in a second. Share the night with everyone
-    who looks after your baby. Napboo keeps working with no signal and catches up when
-    you're back online.</p>
-    <p class="status">Coming soon to Android and iPhone</p>
+    <div class="hero">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="moon-night.svg">
+        <img class="moon" src="moon-day.svg" alt="" width="380" height="380">
+      </picture>
+      <div class="words">
+        <h1>The baby tracker for the whole family.</h1>
+        <p class="lede">Log sleep, feeds and nappies in a second. Share the night with everyone
+        who looks after your baby. Napboo keeps working with no signal and catches up when
+        you're back online.</p>
+        <p class="pill">Coming soon to Android and iPhone</p>
+      </div>
+    </div>
 
-    <ul class="features">
-      <li><strong>Log it in a second</strong>
-        <span>Sleep, breast and bottle feeds, nappies, growth, temperature, medicine,
-        vaccinations, milestones and notes.</span></li>
-      <li><strong>Share the night</strong>
-        <span>Invite a partner, grandparents or a nanny. Everyone sees the same log,
-        and you can say who's on duty.</span></li>
-      <li><strong>Works with no signal</strong>
-        <span>Everything is saved on your phone first, then synced to the rest of the
-        family.</span></li>
+    <ul class="kinds">
+      <li><span class="disc lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A9 9 0 0 1 9.4 3.4a9 9 0 1 0 11.2 11.2z"/></svg></span>Sleep</li>
+      <li><span class="disc peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 3.1 6.2 6.6 6.2 10.6a6.2 6.2 0 1 1-12.4 0C5.8 9.6 9 6.1 12 3z"/></svg></span>Feeding</li>
+      <li><span class="disc mint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.25" y="4.75" width="19.5" height="4" rx="2"/><path d="M3.5 8.75V12.2C4.4 12.4 6.5 13.8 6.9 16.4C7.2 18.5 9.2 19.8 12 19.8C14.8 19.8 16.8 18.5 17.1 16.4C17.5 13.8 19.6 12.4 20.5 12.2V8.75"/></svg></span>Nappies</li>
+      <li><span class="disc apricot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C8.6 18.7 3 14.7 3 9.2 3 6.3 5.2 4 8 4c1.7 0 3.1.8 4 2.1C12.9 4.8 14.3 4 16 4c2.8 0 5 2.3 5 5.2 0 5.5-5.6 9.5-9 11.3z"/></svg></span>Health</li>
     </ul>
 
-    <div class="free">
-      <p><strong>Free for ever:</strong> logging every kind of entry and all its history,
-      sharing with every carer, reminders and the calendar, and exporting everything.
-      No ads and no advertising trackers.</p>
-    </div>
+    <ul class="features">
+      <li class="card">
+        <span class="disc peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2.1"/></svg></span>
+        <h2>Log it in a second</h2>
+        <p>Sleep, breast and bottle feeds, nappies, growth, temperature, medicine,
+        vaccinations, milestones and notes.</p>
+      </li>
+      <li class="card">
+        <span class="disc lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.6" r="3.6"/><path d="M2.5 19.6c0-3.3 2.9-5.6 6.5-5.6s6.5 2.3 6.5 5.6M16 4.3a3.5 3.5 0 0 1 0 6.6M18.2 14.7c2 .8 3.3 2.5 3.3 4.9"/></svg></span>
+        <h2>Share the night</h2>
+        <p>Invite a partner, grandparents or a nanny. Everyone sees the same log,
+        and you can say who's on duty.</p>
+      </li>
+      <li class="card">
+        <span class="disc mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.6 4.6 0 0 1-.6-9.16A6 6 0 0 1 18 9.4a4.85 4.85 0 0 1-.6 9.6z"/><path d="M9.3 14l2 2 3.6-3.7"/></svg></span>
+        <h2>Works with no signal</h2>
+        <p>Everything is saved on your phone first, then synced to the rest of the
+        family.</p>
+      </li>
+    </ul>
+
+    <section class="panel">
+      <h2>Free for ever</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span>Logging every kind of entry, and all its history</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span>Sharing with every carer</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span>Reminders and the calendar</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg><span>Exporting everything</span></li>
+      </ul>
+      <p>No ads and no advertising trackers.</p>
+    </section>
   </div>
 </main>
 <footer class="site">
