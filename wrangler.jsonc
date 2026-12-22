@@ -1,5 +1,6 @@
 {
   "name": "napboo",
   "compatibility_date": "2026-11-01",
-  "main": "./paused.mjs"
+  "main": "./paused.mjs",
+  "preview_urls": false
 }

@@ -1,7 +1,5 @@
 # Napboo website
 
-**Paused.** Deployments currently return HTTP 503 for every request. No public assets are deployed. To launch, restore the static asset configuration from commit 663c641 in wrangler.jsonc, then commit and push to main.
-
 This repository deploys the Napboo product website to Cloudflare. The static
 files in `public/` include the app tour, launch email links, account-deletion
 instructions and a custom 404 page. The page uses local fonts and images.
@@ -29,3 +27,25 @@ The privacy policy is drafted in the app's repository
 once it has been reviewed. The app's code lives in `flutter-apps`
 (`apps/Napboo`) and its database in `platform-db`.
 
+## Availability
+
+During the prelaunch pause, `wrangler.jsonc` contains `"main": "./paused.mjs"` and
+no assets. Deploying this configuration answers every path with HTTP 503,
+including image requests and any support pages. Changes to `public/` can be
+committed safely while paused. Open `public/index.html` locally to preview.
+
+To launch, review the platform links and replace the `"main": "./paused.mjs"`
+line in `wrangler.jsonc` with the following block, keeping the trailing comma.
+
+```jsonc
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+```
+
+To pause again, replace the entire assets block with `"main": "./paused.mjs",`.
+In either case run `npx wrangler deploy --dry-run`, then commit and push to
+`main` when ready. With Workers Builds connected, check the production deployment
+and verify the root and www addresses. Keep the existing DNS and mail records.

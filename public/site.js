@@ -38,6 +38,15 @@ all("[data-open]").forEach((opener) =>
     event.preventDefault();
     const dialog = document.getElementById(opener.dataset.open);
     if (dialog === tour) showSlide(Number(opener.dataset.index || 0));
+    if (dialog.id === "launch") {
+      const platform = opener.dataset.platform;
+      one("#launch .choose").hidden = !!platform;
+      one("#launch .selected").hidden = !platform;
+      one("#launch .selected strong").textContent = platform || "";
+      for (const link of all("[data-os]")) {
+        link.hidden = !!platform && platform !== link.dataset.os;
+      }
+    }
     if (opener.closest("#menu") && toggle.offsetWidth) toggle.focus();
     menu(false);
     dialog.showModal();
