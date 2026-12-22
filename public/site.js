@@ -93,3 +93,50 @@ picture.addEventListener(
   },
   { passive: true },
 );
+
+const market = one("#market");
+if (market) {
+  const selectMarket = () => {
+    for (const cards of all("[data-region]")) cards.hidden = cards.dataset.region !== market.value;
+  };
+  const lang = document.documentElement.lang;
+  market.value = lang === "fr" ? "FR" : lang === "es" ? "ES" :
+    location.hostname.endsWith(".com") ? "US" : "GB";
+  market.addEventListener("change", selectMarket);
+  selectMarket();
+}
+
+const signup = one("#signup");
+signup.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = signup.querySelector('[role="status"]');
+  if (!["https:", "http:"].includes(location.protocol)) {
+    status.textContent = signup.dataset.offline;
+    return;
+  }
+  const button = signup.querySelector("button");
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = "…";
+  try {
+    const form = new FormData(signup);
+    const response = await fetch("/api/newsletter", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ email: form.get("email"), consent: form.has("consent"),
+        language: document.documentElement.lang, company: form.get("company") }),
+      signal: AbortSignal.timeout(12000)
+    });
+    if (response.status === 503) {
+      status.textContent = signup.dataset.offline;
+    } else if (response.ok && (await response.json()).accepted === true) {
+      signup.reset();
+      status.textContent = signup.dataset.success;
+    } else {
+      status.textContent = signup.dataset.error;
+    }
+  } catch {
+    status.textContent = signup.dataset.error;
+  } finally {
+    button.disabled = false;
+  }
+});

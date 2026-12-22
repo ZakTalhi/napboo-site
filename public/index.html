@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,30 +16,37 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/Variable.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script src="language.js" defer></script>
 <script src="site.js" defer></script>
-<link rel="alternate" hreflang="en-GB" href="https://napboo.co.uk/">
 <link rel="alternate" hreflang="en" href="https://napboo.com/">
-<link rel="alternate" hreflang="x-default" href="https://napboo.com/">
-</head>
+<link rel="alternate" hreflang="fr" href="https://napboo.com/index-fr">
+<link rel="alternate" hreflang="es" href="https://napboo.com/index-es">
+<link rel="alternate" hreflang="en-GB" href="https://napboo.co.uk/">
+<link rel="alternate" hreflang="x-default" href="https://napboo.com/"></head>
 <body class="napboo" id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img width="46" height="46" src="assets/icon.png" alt=""><span>Napboo<small>Baby &amp; family tracker</small></span></a>
-  <nav id="menu" aria-label="Main"><a href="#features">Features</a><button data-open="tour">App tour</button><a href="#faq">FAQ</a></nav>
+  <nav id="menu" aria-label="Main"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#news">News</a></nav>
+  <label class="language">
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+    <b aria-hidden="true">EN</b><span aria-hidden="true">⌄</span>
+    <select id="language" aria-label="Language" data-page="index"><option value="index.html" lang="en" selected>English</option><option value="index-fr.html" lang="fr" >Français</option><option value="index-es.html" lang="es" >Español</option></select>
+  </label>
   <a class="pill get" data-open="launch" href="mailto:support@napboo.com">Get notified <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M3 8h18M3 16h18"/></svg></button>
 </div></header>
 <main id="main">
 <section class="hero" aria-label="Napboo introduction"><div class="wrap lead">
  <div class="copy">
-  <div class="platforms"><span>Made for</span><button class="platform" data-open="launch" data-platform="Android" aria-haspopup="dialog" aria-label="Android launch updates"><svg class="android" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m5 9-2-3.4a.7.7 0 0 1 1.2-.7l2.1 3.4a12 12 0 0 1 11.4 0l2.1-3.4a.7.7 0 0 1 1.2.7L19 9c3 2.1 4.7 5.4 5 9H0c.3-3.6 2-6.9 5-9Zm.5 5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Zm10.8 0a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/></svg>Android</button><button class="platform" data-open="launch" data-platform="iOS" aria-haspopup="dialog" aria-label="iOS launch updates"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12.5c0-2.7 2.1-4.2 2.2-4.3-1.3-1.8-3.1-2.1-3.8-2.2-1.7-.2-3.2 1-4 1s-2.1-1-3.5-1C6 6 4.2 7.1 3.3 9c-2 3.4-.5 8.5 1.4 11.2.9 1.3 1.9 2.7 3.3 2.6 1.3 0 1.8-.9 3.6-.9s2.2.9 3.6.9 2.4-1.3 3.3-2.7c1.1-1.6 1.5-3.1 1.5-3.2-.1 0-3-1.2-3-4.4ZM14.6 4.3c.8-1 1.4-2.3 1.2-3.6-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.5-1.7Z"/></svg>iOS</button></div>
+  <div class="platforms"><span>Made for</span><button class="platform" data-open="launch" data-platform="Android" aria-haspopup="dialog" aria-label="Android · Launch updates"><svg class="android" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m5 9-2-3.4a.7.7 0 0 1 1.2-.7l2.1 3.4a12 12 0 0 1 11.4 0l2.1-3.4a.7.7 0 0 1 1.2.7L19 9c3 2.1 4.7 5.4 5 9H0c.3-3.6 2-6.9 5-9Zm.5 5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Zm10.8 0a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/></svg>Android</button><button class="platform" data-open="launch" data-platform="iOS" aria-haspopup="dialog" aria-label="iOS · Launch updates"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12.5c0-2.7 2.1-4.2 2.2-4.3-1.3-1.8-3.1-2.1-3.8-2.2-1.7-.2-3.2 1-4 1s-2.1-1-3.5-1C6 6 4.2 7.1 3.3 9c-2 3.4-.5 8.5 1.4 11.2.9 1.3 1.9 2.7 3.3 2.6 1.3 0 1.8-.9 3.6-.9s2.2.9 3.6.9 2.4-1.3 3.3-2.7c1.1-1.6 1.5-3.1 1.5-3.2-.1 0-3-1.2-3-4.4ZM14.6 4.3c.8-1 1.4-2.3 1.2-3.6-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.5-1.7Z"/></svg>iOS</button></div>
   <h1>Baby tracking,<br><em>made simple.</em></h1>
   <p class="intro">Log naps, feeds and nappy changes in one place. With Napboo Plus, share the timeline so every carer can pick up where you left off.</p>
   <div class="actions"><button class="pill primary" data-open="tour"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.6a1.5 1.5 0 0 1 2.3-1.3l12 7.4a1.5 1.5 0 0 1 0 2.6l-12 7.4A1.5 1.5 0 0 1 6 19.4Z"/></svg>Preview the app</button><a href="#features">See features <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
  </div>
  <div class="stage">
   <div class="decor" aria-hidden="true"><div class="halo"></div><div class="orbit"></div><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></svg><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></svg><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></svg><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></svg></div>
-  <button class="device" data-open="tour" aria-label="Open Napboo screen tour">
+  <button class="device" data-open="tour" aria-label="App tour · Napboo">
    <img src="assets/screen-1.webp" alt="Napboo home showing a nap in progress and today’s sleep totals" fetchpriority="high">
   </button>
   <div aria-hidden="true" class="bubbles"><div class="bubble bubble-0"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12l8-8 7 7-8 8a4.95 4.95 0 0 1-7-7Zm10-6 2-2c0-3 4-3 4 0l-2 2-1 2m-8 0 6 6m-9-3 2 2m-4 1 2 2"/></svg></span><div><b>Bottle · 120 ml</b><small>Logged at 11:00</small></div></div><div class="bubble bubble-1"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11ZM18 2v6m-3-3h6"/></svg></span><div><b>Nap finished</b><small>42 minutes</small></div></div>
@@ -56,35 +63,56 @@
    <article><div class="feature-icon"><img alt="" src="assets/insights.webp"></div><h3>Find your rhythm</h3>
    <p>Compare the week’s sleep, feeds and nappies. Spot the days with longer naps or a change in routine.</p><button data-open="tour" data-index="2" data-tab="Insights" data-alt="Weekly sleep totals split into night sleep and naps">View Insights <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></article>
  </div></div></section>
+<section id="pricing" aria-labelledby="plans"><div class="wrap pricing">
+    <div class="plan-intro"><h2 id="plans">Choose your plan.</h2>
+    <h3>Free</h3><p>Daily tracking, 30 days of history, weekly insights and exports.</p><h3>Napboo Plus</h3><p>Invite other carers, keep a longer history and compare monthly trends.</p></div>
+    <div class="plan-options"><div class="plan-head"><strong>Napboo Plus</strong></div>
+    <p class="test-prices">Preview only · Test prices in US dollars. Launch prices may change.</p>
+    <div class="rates" data-region="test" >
+      <article><h3>Monthly</h3><p class="amount">USD 9.99 <small>/ month</small></p><p>One payment each month</p></article>
+      <article class="annual"><h3>Yearly</h3><span class="saving">Save 33%</span>
+      <p class="amount">USD 79.99 <small>/ year</small></p><p>USD 6.67 per month, billed yearly</p></article></div>
+    <p class="fine">Savings compared with 12 monthly payments. Subscriptions renew until you cancel in your app store.</p></div>
+  </div></section>
 <section class="wrap faq" id="faq">
- <div><h2>Common <br>questions.</h2><p>Something else on your mind?</p><a href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ <div><h2>Common questions.</h2><p>Something else on your mind?</p><a href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
  <div><details><summary>Can we both log from our own phones? <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 4v16M4 12h16"/></svg></summary><p>With Napboo Plus you can invite another carer to your family. Each person uses their own account and sees the shared entries when their phone syncs.</p></details>
 <details><summary>What if I’m offline? <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 4v16M4 12h16"/></svg></summary><p>You can keep logging on your phone. Your entries sync when the connection returns.</p></details>
 <details><summary>What can I track for free? <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 4v16M4 12h16"/></svg></summary><p>Track sleep, feeds, nappies, growth and health records. The free plan shows your latest 30 days of activity and daily and weekly insights. Plus adds family invitations, longer history and monthly insights.</p></details>
 <details><summary>Can I take a summary to an appointment? <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 4v16M4 12h16"/></svg></summary><p>Yes. Export your records or prepare an appointment pack to take with you. Both are included in the free plan.</p></details></div>
 </section>
-<section class="wrap closing"><img src="assets/icon.png" width="70" height="70" alt=""><h2>Share the little moments.</h2>
-<a class="pill primary" data-open="launch" href="mailto:support@napboo.com">Get notified <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section>
+<section class="wrap news" id="news" aria-labelledby="news-title">
+    <div><img src="assets/icon.png" width="54" height="54" alt=""><h2 id="news-title">Get the latest news.</h2>
+    <p>Sign up for launch news and occasional product updates from Napboo.</p></div>
+    <form id="signup" method="post" action="/api/newsletter" data-success="Thanks! We’ve received your signup." data-error="We couldn’t save your request. Please check your email address and try again." data-offline="Signups are closed in this preview. No address was saved.">
+      <label for="email">Email address</label>
+      <div class="email-row"><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      <button class="pill" type="submit">Sign up <span aria-hidden="true">↗</span></button></div>
+      <label class="consent"><input name="consent" type="checkbox" required><span>I agree to receive these emails. I can unsubscribe at any time.</span></label>
+      <input name="company" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+      <a href="privacy.html">Privacy policy</a> · <a href="mailto:support@napboo.com?subject=Unsubscribe%20Napboo">Unsubscribe by email</a>
+      <p role="status" aria-live="polite"></p>
+    </form></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img width="46" height="46" src="assets/icon.png" alt=""><span>Napboo<small>Baby &amp; family tracker</small></span></a><nav aria-label="Footer"><a href="delete-account.html">Delete account</a><a href="mailto:support@napboo.com">Contact support</a></nav><small>© 2026 Napboo</small></footer>
+<footer class="wrap"><a class="brand" href="#top"><img width="46" height="46" src="assets/icon.png" alt=""><span>Napboo<small>Baby &amp; family tracker</small></span></a><nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="mailto:support@napboo.com">Contact support</a></nav><small>© 2026 Napboo</small></footer>
 <dialog id="tour" aria-labelledby="slide-title">
- <button aria-label="Close tour" class="close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ <button aria-label="Close" class="close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
  <div class="viewer">
   <div class="shot"><img src="assets/screen-1.webp" alt="Napboo home showing a nap in progress and today’s sleep totals"></div>
   <div class="explain"><div aria-live="polite" aria-atomic="true"><span id="count"></span>
   <h2 id="slide-title"></h2><p id="slide-info"></p></div>
   <div class="controls"><button aria-label="Previous screen" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-   <div class="dots"><button aria-label="Show Sleep" data-slide="0"></button><button aria-label="Show Timeline" data-slide="1"></button><button aria-label="Show Insights" data-slide="2"></button></div>
+   <div class="dots"><button aria-label="View Sleep" data-slide="0"></button><button aria-label="View Timeline" data-slide="1"></button><button aria-label="View Insights" data-slide="2"></button></div>
    <button aria-label="Next screen" id="next"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
   </div>
  </div>
 </dialog>
 <dialog id="launch" aria-labelledby="launch-title"><button aria-label="Close" class="close"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
  <img class="launch-icon" src="assets/icon.png" width="64" height="64" alt="">
- <h2 id="launch-title">Napboo launch updates</h2>
- <p class="choose">Choose your platform and send the prepared email to get a launch update.</p>
- <p class="selected" hidden>Send the prepared email to hear when Napboo launches on <strong></strong>.</p>
- <a class="os" data-os="Android" href="mailto:support@napboo.com?subject=Napboo%20for%20Android&amp;body=Please%20let%20me%20know%20when%20Napboo%20is%20available%20for%20Android.%20Thank%20you!"><svg class="android" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m5 9-2-3.4a.7.7 0 0 1 1.2-.7l2.1 3.4a12 12 0 0 1 11.4 0l2.1-3.4a.7.7 0 0 1 1.2.7L19 9c3 2.1 4.7 5.4 5 9H0c.3-3.6 2-6.9 5-9Zm.5 5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Zm10.8 0a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/></svg>Email about Android <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a><a class="os" data-os="iOS" href="mailto:support@napboo.com?subject=Napboo%20for%20iOS&amp;body=Please%20let%20me%20know%20when%20Napboo%20is%20available%20for%20iOS.%20Thank%20you!"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12.5c0-2.7 2.1-4.2 2.2-4.3-1.3-1.8-3.1-2.1-3.8-2.2-1.7-.2-3.2 1-4 1s-2.1-1-3.5-1C6 6 4.2 7.1 3.3 9c-2 3.4-.5 8.5 1.4 11.2.9 1.3 1.9 2.7 3.3 2.6 1.3 0 1.8-.9 3.6-.9s2.2.9 3.6.9 2.4-1.3 3.3-2.7c1.1-1.6 1.5-3.1 1.5-3.2-.1 0-3-1.2-3-4.4ZM14.6 4.3c.8-1 1.4-2.3 1.2-3.6-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.5-1.7Z"/></svg>Email about iOS <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a>
+ <h2 id="launch-title">Launch updates · Napboo</h2>
+ <p class="choose">Choose a platform to download the app or ask about its release.</p>
+ <p class="selected" hidden>Send the prepared email to hear when the app launches on <strong></strong>.</p>
+ <a class="os" data-os="Android" href="mailto:support@napboo.com?subject=Napboo%20for%20Android&amp;body=Please%20let%20me%20know%20when%20the%20app%20launches%20on%20Android."><svg class="android" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m5 9-2-3.4a.7.7 0 0 1 1.2-.7l2.1 3.4a12 12 0 0 1 11.4 0l2.1-3.4a.7.7 0 0 1 1.2.7L19 9c3 2.1 4.7 5.4 5 9H0c.3-3.6 2-6.9 5-9Zm.5 5a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Zm10.8 0a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/></svg>Email about Android <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a><a class="os" data-os="iOS" href="mailto:support@napboo.com?subject=Napboo%20for%20iOS&amp;body=Please%20let%20me%20know%20when%20the%20app%20launches%20on%20iOS."><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12.5c0-2.7 2.1-4.2 2.2-4.3-1.3-1.8-3.1-2.1-3.8-2.2-1.7-.2-3.2 1-4 1s-2.1-1-3.5-1C6 6 4.2 7.1 3.3 9c-2 3.4-.5 8.5 1.4 11.2.9 1.3 1.9 2.7 3.3 2.6 1.3 0 1.8-.9 3.6-.9s2.2.9 3.6.9 2.4-1.3 3.3-2.7c1.1-1.6 1.5-3.1 1.5-3.2-.1 0-3-1.2-3-4.4ZM14.6 4.3c.8-1 1.4-2.3 1.2-3.6-1.2.1-2.6.8-3.5 1.8-.7.9-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.5-1.7Z"/></svg>Email about iOS <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a>
  <small>support@napboo.com</small>
 </dialog>
 </body></html>
