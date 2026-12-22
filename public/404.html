@@ -4,29 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · Napboo</title>
-<meta name="theme-color" content="#FBF8F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141217" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preload" href="/fonts/wix-madefor-display.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1ecfd">
+<link rel="icon" href="/assets/icon.png">
 <link rel="stylesheet" href="/site.css">
+<style>
+  main {max-width:640px;margin:12vh auto;padding:28px}
+  main img {border-radius:22%;margin-bottom:28px}
+  h1 {font-size:clamp(42px,7vw,68px)}
+  p {margin:24px 0}
+  p a {text-decoration:underline}
+</style>
 </head>
-<body>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/icon-192.png" alt="" width="38" height="38">Napboo</a>
-  </div>
-</header>
+<body class="napboo">
 <main>
-  <div class="wrap narrow lost">
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/moon-night.svg">
-        <img class="moon" src="/moon-day.svg" alt="" width="200" height="200">
-      </picture>
-    <h1>That page isn't here.</h1>
-    <p class="lede">It may have moved. <a href="/">Go to the home page</a>, or write to
-    <a href="mailto:support@napboo.com">support@napboo.com</a>.</p>
-  </div>
+  <img src="/assets/icon.png" alt="Napboo" width="90" height="90">
+  <h1>That page isn’t here.</h1>
+  <p>If you need help, email <a href="mailto:support@napboo.com">support@napboo.com</a>.</p>
+  <a class="pill primary" href="/">Back to Napboo</a>
 </main>
 </body>
 </html>

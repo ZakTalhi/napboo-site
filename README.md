@@ -1,21 +1,14 @@
-# napboo-site
+# Napboo website
 
-Napboo's public pages: the home page and the account-deletion page that Google
-Play and the App Store ask for. Plain HTML and one stylesheet in `public/`, with
-no build step, no scripts, and no fonts or trackers from anywhere else.
+This repository deploys the Napboo product website to Cloudflare. The static
+files in `public/` include the app tour, launch email links, account-deletion
+instructions and a custom 404 page. The page uses local fonts and images.
 
-The look is the app's "Cradle" design (`flutter-apps`,
-`apps/Napboo/docs/decisions/0009-cradle-design-system.md`): `site.css` holds its
-tokens by day and by night. The two fonts in `public/fonts/` are the app's, under
-the SIL Open Font License beside them. `moon-day.svg` and `moon-night.svg` are the
-app's welcome picture (`moon_picture.dart`), and the icons come from its
-`assets/branding/`.
-
-- `public/index.html`: home
-- `public/delete-account.html`: how to delete an account, and what is deleted
-  (served at `/delete-account`)
-- `public/404.html`: page not found
-- `public/_headers`: how long browsers may keep the fonts (30 days)
+Build future updates in the app repository with
+`node apps/product-sites/build.mjs napboo`. Copy the contents of
+`apps/Napboo/build/website/` to `public/`. Preserve the alternate domain
+links, the 404 page and the existing account-deletion URL. Commit and push
+the public site files to this repository to trigger the Worker build.
 
 **Hosting.** A Cloudflare Worker named `napboo` with no script, set up by
 `wrangler.jsonc`, serves `public/` as static assets. Workers Builds deploys it on

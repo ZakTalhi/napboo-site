@@ -1,0 +1,86 @@
+const one = (selector) => document.querySelector(selector);
+const all = (selector) => Array.from(document.querySelectorAll(selector));
+const toggle = one("#toggle");
+const tour = one("#tour");
+const slides = all("[data-index]");
+const dots = all("[data-slide]");
+const picture = one(".shot img");
+let index = 0;
+
+function menu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  one("#menu").classList.toggle("open", open);
+}
+toggle.addEventListener("click", () => menu(toggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (event) => {
+  if (!toggle.contains(event.target)) menu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    menu(false);
+    toggle.focus();
+  }
+});
+
+function showSlide(n) {
+  index = (n + slides.length) % slides.length;
+  const slide = slides[index];
+  const article = slide.closest("article");
+  picture.src = "assets/screen-" + (index + 1) + ".webp";
+  picture.alt = slide.dataset.alt;
+  one("#count").textContent = index + 1 + " / " + slides.length + "   ·   " + slide.dataset.tab;
+  one("#slide-title").textContent = article.querySelector("h3").textContent;
+  one("#slide-info").textContent = article.querySelector("p").textContent;
+  dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+}
+all("[data-open]").forEach((opener) =>
+  opener.addEventListener("click", (event) => {
+    event.preventDefault();
+    const dialog = document.getElementById(opener.dataset.open);
+    if (dialog === tour) showSlide(Number(opener.dataset.index || 0));
+    if (opener.closest("#menu") && toggle.offsetWidth) toggle.focus();
+    menu(false);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }),
+);
+all("dialog").forEach((dialog) => {
+  dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+      dialog.close();
+  });
+});
+one("#prev").addEventListener("click", () => showSlide(index - 1));
+one("#next").addEventListener("click", () => showSlide(index + 1));
+dots.forEach((dot, n) => dot.addEventListener("click", () => showSlide(n)));
+tour.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") showSlide(index - 1);
+  if (e.key === "ArrowRight") showSlide(index + 1);
+});
+let start;
+picture.addEventListener(
+  "touchstart",
+  (e) => {
+    start = e.touches[0];
+  },
+  { passive: true },
+);
+picture.addEventListener(
+  "touchend",
+  (e) => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) showSlide(index + (dx > 0 ? -1 : 1));
+    start = null;
+  },
+  { passive: true },
+);
