@@ -101,7 +101,7 @@ if (market) {
   };
   const lang = document.documentElement.lang;
   market.value = lang === "fr" ? "FR" : lang === "es" ? "ES" :
-    location.hostname.endsWith(".com") ? "US" : "GB";
+    market.dataset.default || (location.hostname.endsWith(".com") ? "US" : "GB");
   market.addEventListener("change", selectMarket);
   selectMarket();
 }
