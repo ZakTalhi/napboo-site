@@ -5,10 +5,11 @@ English, French and Spanish pages are generated from the product website source.
 
 ## Deployment
 
-The site is live since 31 December 2026: `wrangler.jsonc` is a copy of
-`wrangler.live.jsonc`, with the website and signup API. To take it offline, copy
-`wrangler.paused.jsonc` over both files and push: every path then returns 503.
-Preview locally with `npx wrangler dev --local --config wrangler.live.jsonc`. A
+The site is offline since 31 December 2026, at the owner's request:
+`wrangler.jsonc` and `wrangler.live.jsonc` are both copies of
+`wrangler.paused.jsonc`, and every path returns 503. To put it back online, copy
+`wrangler.online.jsonc`, with the website and signup API, over both files and push.
+Preview locally with `npx wrangler dev --local --config wrangler.online.jsonc`. A
 static file preview supports browsing but cannot store signups.
 
 For updates, rebuild the site in the app repository. Copy the generated website
