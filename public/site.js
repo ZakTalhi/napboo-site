@@ -140,3 +140,34 @@ signup.addEventListener("submit", async event => {
     button.disabled = false;
   }
 });
+
+// A section with data-scroll is told how far the page has moved through it, as
+// --p from 0 to 1. Its styles pin a scene in it and take their positions from
+// that, inside @media (scripting: enabled) and (prefers-reduced-motion: no-preference).
+// Its script can listen for the same number in a "through" event.
+const scenes = all("[data-scroll]").map((section) => ({ section, at: -1 }));
+if (scenes.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let asked = false;
+  const follow = () => {
+    asked = false;
+    for (const scene of scenes) {
+      const { top, height } = scene.section.getBoundingClientRect();
+      const goal = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)));
+      // A mouse wheel moves in steps: the scene glides from one to the next.
+      const next = scene.at < 0 || Math.abs(goal - scene.at) < 0.0006 ? goal : scene.at + (goal - scene.at) * 0.22;
+      if (next === scene.at) continue;
+      scene.at = next;
+      scene.section.style.setProperty("--p", next.toFixed(4));
+      scene.section.dispatchEvent(new CustomEvent("through", { detail: next }));
+      ask();
+    }
+  };
+  const ask = () => {
+    if (asked) return;
+    asked = true;
+    requestAnimationFrame(follow);
+  };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  follow();
+}

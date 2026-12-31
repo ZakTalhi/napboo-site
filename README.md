@@ -5,11 +5,11 @@ English, French and Spanish pages are generated from the product website source.
 
 ## Deployment
 
-The production configuration in `wrangler.jsonc` selects `paused.mjs` alone.
-It returns 503 on every path. Keep it that way until an intentional release.
-The separate `wrangler.live.jsonc` includes the website and signup API. Preview it
-locally with `npx wrangler dev --local --config wrangler.live.jsonc`. A static
-file preview supports browsing but cannot store signups.
+The site is live since 31 December 2026: `wrangler.jsonc` is a copy of
+`wrangler.live.jsonc`, with the website and signup API. To take it offline, copy
+`wrangler.paused.jsonc` over both files and push: every path then returns 503.
+Preview locally with `npx wrangler dev --local --config wrangler.live.jsonc`. A
+static file preview supports browsing but cannot store signups.
 
 For updates, rebuild the site in the app repository. Copy the generated website
 into `public/` and the shared `newsletter.mjs` to this repository root. Keep
