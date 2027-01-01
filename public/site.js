@@ -6,6 +6,8 @@ const slides = all("[data-index]");
 const dots = all("[data-slide]");
 const picture = one(".shot img");
 let index = 0;
+// The next screen lies to the left where people read from the right.
+const onward = document.documentElement.dir === "rtl" ? -1 : 1;
 
 function menu(open) {
   toggle.setAttribute("aria-expanded", String(open));
@@ -71,8 +73,8 @@ one("#prev").addEventListener("click", () => showSlide(index - 1));
 one("#next").addEventListener("click", () => showSlide(index + 1));
 dots.forEach((dot, n) => dot.addEventListener("click", () => showSlide(n)));
 tour.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") showSlide(index - 1);
-  if (e.key === "ArrowRight") showSlide(index + 1);
+  if (e.key === "ArrowLeft") showSlide(index - onward);
+  if (e.key === "ArrowRight") showSlide(index + onward);
 });
 let start;
 picture.addEventListener(
@@ -88,7 +90,7 @@ picture.addEventListener(
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) showSlide(index + (dx > 0 ? -1 : 1));
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) showSlide(index + (dx > 0 ? -onward : onward));
     start = null;
   },
   { passive: true },
@@ -99,9 +101,8 @@ if (market) {
   const selectMarket = () => {
     for (const cards of all("[data-region]")) cards.hidden = cards.dataset.region !== market.value;
   };
-  const lang = document.documentElement.lang;
-  market.value = lang === "fr" ? "FR" : lang === "es" ? "ES" :
-    market.dataset.default || (location.hostname.endsWith(".com") ? "US" : "GB");
+  // Prices were checked in these countries only. France stands in for the others with the euro.
+  market.value = { fr: "FR", es: "ES", de: "FR", nl: "FR", fi: "FR" }[active] ?? market.dataset.default;
   market.addEventListener("change", selectMarket);
   selectMarket();
 }

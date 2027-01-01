@@ -577,7 +577,7 @@ const makers = {
   const kinds = ["bottle", "nappy", "nap"];
   const waiting = [];
   const down = matchMedia("(max-width: 760px)");
-  const tell = () => (told.textContent = !waiting.length ? words.sent : waiting.length === 1 ? words.one : words.many.replace("{count}", waiting.length));
+  const tell = () => (told.textContent = !waiting.length ? words.sent : counted(words.queue, waiting.length));
 
   function arrive({ kind, time, bead }) {
     bead.remove();
@@ -593,12 +593,12 @@ const makers = {
     log.prepend(row);
     while (log.children.length > 3) log.lastElementChild.remove();
   }
-  const place = (bead, share) => bead.style.setProperty(down.matches ? "top" : "left", `${share * 100}%`);
+  const side = () => (down.matches ? "top" : document.documentElement.dir === "rtl" ? "right" : "left");
+  const place = (bead, share) => bead.style.setProperty(side(), `${share * 100}%`);
   async function fly(entry, from, to) {
-    const side = down.matches ? "top" : "left";
     place(entry.bead, to);
     if (still.matches) return;
-    const flight = entry.bead.animate([{ [side]: `${from * 100}%` }, { [side]: `${to * 100}%` }], { duration: 260 + 720 * (to - from), easing: "cubic-bezier(.45, 0, .3, 1)", fill: "backwards" });
+    const flight = entry.bead.animate([{ [side()]: `${from * 100}%` }, { [side()]: `${to * 100}%` }], { duration: 260 + 720 * (to - from), easing: "cubic-bezier(.45, 0, .3, 1)", fill: "backwards" });
     await flight.finished.catch(() => {});
   }
   async function send(entry) {

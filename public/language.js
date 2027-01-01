@@ -1,18 +1,20 @@
 const picker = document.querySelector("#language");
 const active = document.documentElement.lang;
-const key = "site-language";
+// For dates and numbers, and the forms of a text about a number: see content.mjs.
+const locale = { en: "en-GB", ar: "ar-u-nu-latn" }[active] ?? active;
+const counted = (text, n) => {
+  const forms = text.split("|");
+  const rules = new Intl.PluralRules(active);
+  const own = ["zero", "one", "two", "few", "many", "other"].filter((name) => rules.resolvedOptions().pluralCategories.includes(name));
+  const form = forms.length === own.length ? own.indexOf(rules.select(n)) : rules.select(n) === "one" ? 0 : 1;
+  return forms[Math.min(form, forms.length - 1)].replaceAll("{n}", n);
+};
+// The Worker opens the site in the language of the visitor's country
+// (country.mjs). A choice made here comes first, on every later visit.
 picker.addEventListener("change", () => {
-  try { localStorage.setItem(key, picker.selectedOptions[0].lang); } catch {}
+  document.cookie = "site-language=" + picker.selectedOptions[0].lang + "; path=/; max-age=31536000; samesite=lax";
   location.assign(picker.value + location.hash);
 });
-// Only use the remembered preference when entering the English homepage.
-// Explicit links to translated pages and policies always remain shareable.
-try {
-  const remembered = localStorage.getItem(key);
-  const match = [...picker.options].find(o => o.lang === remembered);
-  if (active === "en" && match && remembered !== active && picker.dataset.page === "index"
-      && !document.referrer && !location.hash) location.replace(match.value);
-} catch {}
 window.addEventListener("pageshow", () => {
   picker.value = [...picker.options].find(o => o.lang === active).value;
 });

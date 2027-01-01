@@ -14,12 +14,37 @@
   --button: var(--brand);
   --shade: 30 20 70;
   --frame: #15121c;
-  --display: Inter, system-ui, sans-serif;
-  --text: Inter, system-ui, sans-serif;
+  --display: Inter, var(--script, system-ui), sans-serif;
+  --text: Inter, var(--script, system-ui), sans-serif;
   --tight: -.022em;
   --round: 28px;
   --w: 290px;
+  /* A headline is smaller in a language whose words are longer or whose letters are taller. */
+  --fit: 1;
+  /* 1, or -1 where people read from the right. */
+  --onward: 1;
 }
+/* For the letters that the app's own font does not have. */
+/* Windows' boldest Segoe has no Arabic letters, so the extra bold is its bold. */
+@font-face { font-family: "Arabic letters"; font-weight: 100 599; src: local("Segoe UI") }
+@font-face { font-family: "Arabic letters"; font-weight: 600 900; src: local("Segoe UI Bold") }
+:root:is(:lang(ar), :lang(ur)) { --script: "SF Arabic", "Geeza Pro", "Arabic letters", "Noto Sans Arabic", "Noto Naskh Arabic" }
+:root:lang(zh) { --script: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC" }
+:root:lang(ko) { --script: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR" }
+:root:lang(hi) { --script: "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari" }
+:root:is(:lang(ar), :lang(ur), :lang(hi)) { --fit: .8 }
+:root:is(:lang(zh), :lang(ko)) { --fit: .86 }
+:root:dir(rtl) { --onward: -1 }
+:root:dir(rtl) .arrow { scale: -1 1 }
+/* These letters join or stand in squares, so nothing pulls them together, and
+   the tall ones need more room between two lines. */
+:root:is(:lang(ar), :lang(ur), :lang(hi), :lang(zh), :lang(ko)) * { letter-spacing: 0 !important }
+:root:is(:lang(zh), :lang(ko)) :is(h1, h2, h3, #slide-title) { line-height: 1.22 }
+:root:is(:lang(ar), :lang(ur), :lang(hi)) :is(h1, h2, h3, #slide-title, .brand) { line-height: 1.36 }
+:root:lang(ko) body { word-break: keep-all }
+/* A Chinese headline breaks between two words (see showcase.mjs). */
+:root:lang(zh) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere }
+:root:is(:lang(de), :lang(nl), :lang(da), :lang(nb), :lang(sv), :lang(fi), :lang(ru), :lang(pl)) :is(h1, h2, h3) { overflow-wrap: break-word }
 *, *::before, *::after { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px }
 /* A link to one section of a long text opens there, without the ride down. */
@@ -30,7 +55,7 @@ body {
 }
 h1, h2, h3, p, ul, figure { margin: 0; padding: 0 }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: var(--tight); text-wrap: balance }
-h1 { font-size: clamp(2.65rem, 6.4vw, 5rem); line-height: 1.02 }
+h1 { font-size: calc(clamp(2.65rem, 6.4vw, 5rem) * var(--fit)); line-height: 1.02 }
 h2 { font-size: clamp(2rem, 4.1vw, 3.15rem) }
 h3 { font-size: 1.35rem; line-height: 1.25 }
 p { text-wrap: pretty }
@@ -47,7 +72,7 @@ a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .22
 .heading { max-width: 660px; margin-bottom: clamp(36px, 5vw, 64px) }
 .heading p { margin-top: 18px; color: var(--soft); font-size: 1.16rem }
 .heading.middle { margin-inline: auto; text-align: center }
-.skip { position: absolute; left: 20px; top: -90px; z-index: 60; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--card) }
+.skip { position: absolute; inset-inline-start: 20px; top: -90px; z-index: 60; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--card) }
 .skip:focus { top: 14px }
 .icon { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
@@ -59,7 +84,7 @@ a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .22
 #menu { display: flex; gap: 2px; margin-inline: auto 8px }
 #menu a { padding: 10px 15px; border-radius: 99px; color: var(--soft); font-size: .97rem; font-weight: 500; text-decoration: none }
 #menu a:hover { background: var(--tint); color: var(--ink) }
-.text .language { margin-left: auto }
+.text .language { margin-inline-start: auto }
 .language { position: relative; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border-radius: 99px; font-size: .88rem }
 .language:hover { background: var(--tint) }
 .language b { font-weight: 600 }
@@ -94,7 +119,7 @@ a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .22
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px }
 .actions > a:not(.pill) { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; font-weight: 600; text-decoration: none }
 .actions > a:not(.pill) .icon { transition: translate .2s }
-.actions > a:not(.pill):hover .icon { translate: 4px }
+.actions > a:not(.pill):hover .icon { translate: calc(4px * var(--onward)) }
 
 /* A phone. --w is its width, and everything about it scales with that. The
    camera hole sits in the space the captures leave free in the status bar. */
@@ -111,8 +136,8 @@ a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .22
 .glass { position: relative; display: block; container-type: inline-size; aspect-ratio: 393 / 852; overflow: hidden }
 .view { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-weight: 600; text-align: start }
 .view span span { white-space: nowrap }
-.view .icon { display: inline-block; margin-left: .07em; vertical-align: -.24em; transition: translate .2s }
-.view:hover .icon { translate: 4px }
+.view .icon { display: inline-block; margin-inline-start: .07em; vertical-align: -.24em; transition: translate .2s }
+.view:hover .icon { translate: calc(4px * var(--onward)) }
 
 /* Plans */
 .ticks { display: grid; gap: 13px }
@@ -130,7 +155,7 @@ a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .22
 .rates b { font: 700 1.9rem/1.1 var(--display); letter-spacing: var(--tight) }
 .rates span { color: var(--soft) }
 .rates small { display: block; margin-top: 6px; color: var(--muted); font-size: .85rem; line-height: 1.45 }
-.rates em { position: absolute; right: 14px; top: -13px; padding: 4px 12px; border-radius: 99px; background: var(--brand); color: var(--on-brand); font-size: .8rem; font-style: normal; font-weight: 600 }
+.rates em { position: absolute; inset-inline-end: 14px; top: -13px; padding: 4px 12px; border-radius: 99px; background: var(--brand); color: var(--on-brand); font-size: .8rem; font-style: normal; font-weight: 600 }
 .plans { padding-bottom: 40px }
 .fine { max-width: 860px; margin-top: 26px; color: var(--muted); font-size: .92rem }
 
@@ -144,7 +169,7 @@ summary { display: flex; align-items: center; justify-content: space-between; ga
 summary::-webkit-details-marker { display: none }
 summary .icon { color: var(--brand); transition: rotate .25s }
 details[open] summary .icon { rotate: 45deg }
-details p { max-width: 62ch; padding: 0 44px 28px 2px; color: var(--soft) }
+details p { max-width: 62ch; padding: 0 2px 28px; padding-inline-end: 44px; color: var(--soft) }
 
 /* Newsletter */
 .news-band { padding-block: clamp(64px, 8vw, 110px) }
@@ -176,7 +201,7 @@ details p { max-width: 62ch; padding: 0 44px 28px 2px; color: var(--soft) }
 /* The tour, and the launch notice */
 dialog { position: fixed; max-width: calc(100% - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 34px; background: var(--card); color: var(--ink); box-shadow: 0 50px 100px -40px rgb(var(--shade) / .8) }
 dialog::backdrop { background: rgb(var(--shade) / .55); backdrop-filter: blur(7px) }
-.close { position: absolute; right: 18px; top: 18px; z-index: 3; display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--line) }
+.close { position: absolute; inset-inline-end: 18px; top: 18px; z-index: 3; display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--line) }
 #tour { width: 940px }
 .viewer { --w: min(300px, calc((100dvh - 130px) * .45)); display: grid; grid-template-columns: 1fr 1.05fr }
 .viewer .shot { justify-self: center; margin: 44px }
@@ -201,7 +226,7 @@ dialog::backdrop { background: rgb(var(--shade) / .55); backdrop-filter: blur(7p
 #launch p { margin: 12px 0 22px; color: var(--soft) }
 .os { display: flex; align-items: center; gap: 13px; min-height: 58px; margin-top: 12px; padding: 0 20px; border-radius: 18px; background: var(--tint); font-weight: 600; text-decoration: none }
 .os svg:first-child { width: 22px; height: 22px; fill: currentColor; stroke: none }
-.os .icon { margin-left: auto }
+.os .icon { margin-inline-start: auto }
 #launch small { display: block; margin-top: 22px; color: var(--muted) }
 
 /* Privacy, terms and support */
@@ -227,15 +252,15 @@ mark { padding: .06em .3em; border-radius: 6px; background: #ffe7a6; color: #4d3
 .text article :is(p, li) { color: var(--soft); overflow-wrap: break-word }
 .text article strong { color: var(--ink); font-weight: 600 }
 .text article ul { display: grid; gap: 10px }
-.text article ul li { position: relative; padding-left: 24px }
-.text article ul li::before { content: ""; position: absolute; left: 4px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand) }
+.text article ul li { position: relative; padding-inline-start: 24px }
+.text article ul li::before { content: ""; position: absolute; inset-inline-start: 4px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand) }
 .lost main { display: grid; min-height: 90dvh; place-content: center; gap: 14px; text-align: center }
 .lost .brand { justify-content: center }
 
 @media (max-width: 1000px) {
   #toggle { display: grid }
-  .language { margin-left: auto }
-  #menu { position: absolute; left: 24px; right: 24px; top: calc(100% + 6px); display: none; flex-direction: column; padding: 12px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(var(--shade) / .6) }
+  .language { margin-inline-start: auto }
+  #menu { position: absolute; inset-inline: 24px; top: calc(100% + 6px); display: none; flex-direction: column; padding: 12px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgb(var(--shade) / .6) }
   #menu.open { display: flex }
   #menu a { padding: 14px 18px; font-size: 1.05rem }
   .plan-grid, .faq-grid, .news { grid-template-columns: minmax(0, 1fr) }
@@ -282,8 +307,8 @@ mark { padding: .06em .3em; border-radius: 6px; background: #ffe7a6; color: #4d3
 :root {
   --page: #f1ecfd;
   --frame: #14121f;
-  --display: "Instrument Sans", system-ui, sans-serif;
-  --text: "Instrument Sans", system-ui, sans-serif;
+  --display: "Instrument Sans", var(--script, system-ui), sans-serif;
+  --text: "Instrument Sans", var(--script, system-ui), sans-serif;
   --tight: -.034em;
   --round: 34px;
 }
@@ -324,7 +349,7 @@ mark { padding: .06em .3em; border-radius: 6px; background: #ffe7a6; color: #4d3
   --edge: rgb(255 255 255 / .07);
 }
 [data-dark], .foot { color: var(--ink) }
-h1 { font-size: clamp(2.9rem, 12.4vw, 4.6rem); line-height: .97; letter-spacing: -.045em }
+h1 { font-size: calc(clamp(2.9rem, 12.4vw, 4.6rem) * var(--fit)); line-height: .97; letter-spacing: -.045em }
 h1 span { display: block }
 h2 { font-size: clamp(2.2rem, 4.8vw, 3.9rem); line-height: 1.03 }
 .bar { transition: color .35s }
@@ -337,7 +362,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.9rem); line-height: 1.03 }
 /* ---- The dial, wide as the sky ---- */
 .hero { position: relative; overflow-x: clip; margin-top: -76px; padding-top: 76px; background: radial-gradient(circle at 88% 6%, #e6defb 0 27vw, transparent 27.1vw), radial-gradient(circle at 4% 74%, #e9e1fc 0 22vw, transparent 22.1vw), linear-gradient(#f4f0fe, #ece4fd 60%, #f7e9f6) }
 .hero .clouds { position: absolute; left: 0; bottom: -300px; z-index: 3; width: 100%; height: 460px; overflow: visible; pointer-events: none }
-.dial { --d: min(112vw, 520px); position: relative; left: 50%; width: var(--d); margin-top: 34px; padding-bottom: 262px; translate: -50% }
+.dial { --d: min(112vw, 520px); position: relative; inset-inline-start: 50%; width: var(--d); margin-top: 34px; padding-bottom: 262px; translate: calc(-50% * var(--onward)) }
 .dial > svg { width: 100%; overflow: visible }
 .dial path { fill: none; stroke-width: calc(var(--d) * .034); vector-effect: non-scaling-stroke }
 .dial .track { stroke: #fff; stroke-linecap: round; opacity: .75 }
@@ -380,7 +405,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.9rem); line-height: 1.03 }
 @media (min-width: 1080px) {
   /* The words stand inside the dial. */
   .hero { --d: min(1340px, 100vw - 60px, max(980px, (100svh - 250px) * 2)); display: grid; justify-items: center }
-  .dial { --d: inherit; grid-area: 1 / 1; left: 0; align-self: start; margin: 30px 0 0; padding: 0 0 calc(150px + max(0px, (1200px - var(--d)) * .16)); translate: 0 }
+  .dial { --d: inherit; grid-area: 1 / 1; inset-inline-start: 0; align-self: start; margin: 30px 0 0; padding: 0 0 calc(150px + max(0px, (1200px - var(--d)) * .16)); translate: 0 }
   .dial path { stroke-width: calc(var(--d) * .026) }
   .dial text { display: inline }
   .awake .arm.moon { rotate: 110deg }
@@ -389,7 +414,7 @@ h2 { font-size: clamp(2.2rem, 4.8vw, 3.9rem); line-height: 1.03 }
   .cradle i { font-size: calc(var(--d) * .024) }
   .sun i { left: calc(var(--d) * -.055); width: calc(var(--d) * .11); translate: 0 calc(var(--d) * .055) }
   .opening { grid-area: 1 / 1; align-self: start; gap: calc(var(--d) * .013); width: calc(var(--d) * .56); padding: calc(30px + var(--d) * .186) 0 0 }
-  h1 { font-size: calc(var(--d) * .07) }
+  h1 { font-size: calc(var(--d) * .07 * var(--fit)) }
   .opening .intro { max-width: 40ch; font-size: max(1.05rem, calc(var(--d) * .0155)) }
   .nap[role] { left: calc(var(--d) * .752); top: calc(var(--d) * .3); justify-items: start; width: max-content; padding: calc(var(--d) * .012) calc(var(--d) * .018) calc(var(--d) * .016); translate: 0; border-radius: 30px; background: linear-gradient(#fffdfa, #fdf6ef); box-shadow: 0 0 0 1px #fff, 0 26px 44px -20px rgb(70 44 170 / .45); text-align: start }
   .since { font-size: max(.9rem, calc(var(--d) * .0125)) }
@@ -411,7 +436,7 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
 .stop.dusk::before { background: linear-gradient(#d3c6f9, #f1d6ea 60%, #ffe6cd) }
 .stop:is(.day, .dusk) { color: var(--ink) }
 .stop time { display: flex; gap: .16em; color: var(--digits); font: 700 5.5rem/.8 var(--display); font-variation-settings: "wdth" 75, "wght" 700; font-feature-settings: "tnum"; letter-spacing: -.02em }
-.stop time b + b::before { content: ":"; margin-right: .16em; opacity: .5 }
+.stop time b + b::before { content: ":"; margin-inline-end: .16em; opacity: .5 }
 .says { max-width: 380px }
 .says h3 { margin: 6px 0 12px; font-size: clamp(1.55rem, 2.5vw, 2.1rem); line-height: 1.12 }
 .says p { color: var(--soft) }
@@ -419,8 +444,8 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
 .strip { --at: 1350; position: relative; display: grid; gap: 10px; padding: 20px 22px 14px; border-radius: 28px; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge), 0 24px 40px -26px rgb(var(--shade) / .7) }
 .lane { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 12px; font-size: .92rem }
 .lane b, .lane output { position: relative; z-index: 2; background: var(--card) }
-.lane b { justify-self: start; padding-right: 6px; font-weight: 500; color: var(--soft) }
-.lane output { padding-left: 6px; font-weight: 700; font-variant-numeric: tabular-nums }
+.lane b { justify-self: start; padding-inline-end: 6px; font-weight: 500; color: var(--soft) }
+.lane output { padding-inline-start: 6px; font-weight: 700; font-variant-numeric: tabular-nums }
 .marks { position: relative; grid-column: 1 / -1; height: 16px; border-radius: 9px; background: var(--tint); overflow: clip }
 .marks i { position: absolute; top: 0; height: 100%; left: calc(var(--a) / 14.4 * 1%) }
 .sleep .marks i { width: calc(max(0, min(var(--at), var(--b)) - var(--a)) / 14.4 * 1%); border-radius: 5px; background: linear-gradient(rgb(255 255 255 / .28), transparent 55%) var(--sleep) }
@@ -482,11 +507,11 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
   .heavens .orb { top: calc(var(--oy, .3) * 100% + 13svh) }
   .frame > .clock { inset: 100px 0 auto; font-size: min(calc(var(--side) * .98), 34vw) }
   .stop .phone, .phone.under { left: 50%; top: 82px; translate: -50%; mask: linear-gradient(#000 calc(100svh - 300px - var(--room)), transparent calc(100svh - 210px - var(--room))) }
-  .stop .says { left: 0; right: 0; bottom: 114px; height: var(--room); max-width: none; text-align: center }
+  .stop .says { inset-inline: 0; bottom: 114px; height: var(--room); max-width: none; text-align: center }
   .stop .says h3 { margin: 4px 0 6px; font-size: 1.45rem }
   .stop .says p { font-size: 1rem; line-height: 1.5 }
   .moment { font-size: .9rem }
-  .day .strip { left: 0; right: 0; bottom: 14px; gap: 5px; padding: 12px 16px 8px; border-radius: 22px; --inset: 16px }
+  .day .strip { inset-inline: 0; bottom: 14px; gap: 5px; padding: 12px 16px 8px; border-radius: 22px; --inset: 16px }
   .lane { grid-template-columns: 1fr }
   .lane b, .lane output { display: none }
   .marks { height: 12px }
@@ -512,11 +537,11 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
   .frame > .clock b { flex: none; width: calc(var(--side) - 22px); text-align: end }
   .frame > .clock b + b { text-align: start }
   .stop .phone, .phone.under { top: calc(50svh + 38px); translate: -50% -50%; mask: none }
-  .stop .says { left: 0; right: auto; bottom: auto; top: calc(50svh + 74px); width: calc(var(--side) - 64px); height: auto; max-width: 372px; text-align: start }
+  .stop .says { inset-inline-start: 0; inset-inline-end: auto; bottom: auto; top: calc(50svh + 74px); width: calc(var(--side) - 64px); height: auto; max-width: 372px; text-align: start }
   .stop .says h3 { margin: 6px 0 12px; font-size: clamp(1.5rem, 2.3vw, 2rem) }
   .stop .says p { font-size: 1.0625rem; line-height: 1.6 }
   .moment { font-size: .98rem }
-  .day .strip { left: auto; right: 0; bottom: auto; top: calc(50svh + 74px); width: min(calc(var(--side) - 56px), 390px); gap: 12px; padding: 20px 22px 14px; border-radius: 28px; --inset: 22px }
+  .day .strip { inset-inline-start: auto; inset-inline-end: 0; bottom: auto; top: calc(50svh + 74px); width: min(calc(var(--side) - 56px), 390px); gap: 12px; padding: 20px 22px 14px; border-radius: 28px; --inset: 22px }
   .lane { grid-template-columns: 1fr auto }
   .lane b, .lane output { display: block }
   .marks { height: 16px }
@@ -556,7 +581,7 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
 .green .bead { background: radial-gradient(circle at 34% 24%, #8fdc7a, #2f8f38 62%, #1f7428) }
 .brown .bead { background: radial-gradient(circle at 34% 24%, #dca877, #9c6432 62%, #7d4c20) }
 .pink .bead { background: radial-gradient(circle at 34% 24%, #f7b3cb, #c4557f 62%, #a23c66) }
-.bars { position: absolute; right: 18px; top: 26px; display: flex; gap: 3px; align-items: flex-end; height: 18px; opacity: 0 }
+.bars { position: absolute; inset-inline-end: 18px; top: 26px; display: flex; gap: 3px; align-items: flex-end; height: 18px; opacity: 0 }
 .bars i { width: 3px; height: 100%; border-radius: 3px; background: #cfcbff; transform-origin: bottom; animation: bars .9s ease-in-out infinite alternate }
 .bars i:nth-child(2) { animation-delay: -.5s }
 .bars i:nth-child(3) { animation-delay: -.2s }
@@ -594,13 +619,13 @@ section.day { position: relative; padding-top: 400px; background: #0c1511; overf
 .air { position: relative; display: grid; align-content: center; justify-items: center }
 .air .line { position: absolute; left: -12px; right: -12px; top: 50%; height: 4px; margin-top: -58px; background: repeating-linear-gradient(90deg, var(--nap) 0 14px, transparent 14px 26px); mask: linear-gradient(90deg, #000 0 100%); transition: mask-size .4s }
 .off .line { mask: linear-gradient(90deg, #000 0 24%, transparent 24% 76%, #000 76%) }
-.flight { position: absolute; left: 0; top: 50%; z-index: 2; margin-top: -76px; translate: -50% }
+.flight { position: absolute; inset-inline-start: 0; top: 50%; z-index: 2; margin-top: -76px; translate: calc(-50% * var(--onward)) }
 .switch { position: relative; display: grid; justify-items: center; gap: 10px; margin-top: 54px; font-weight: 600; text-align: center; cursor: pointer }
 .switch input { position: absolute; inset: 0 auto auto 50%; width: 76px; height: 44px; margin: 0; translate: -50%; opacity: 0; cursor: pointer }
 .switch > i { position: relative; width: 76px; height: 44px; border-radius: 99px; background: #cfc4ea; box-shadow: inset 0 2px 5px rgb(60 40 120 / .35); transition: background .25s }
-.switch > i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#fff, #ece6f8); box-shadow: 0 3px 6px rgb(40 24 100 / .4); transition: translate .25s cubic-bezier(.3, 1.5, .5, 1) }
+.switch > i::after { content: ""; position: absolute; inset-inline-start: 5px; top: 5px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#fff, #ece6f8); box-shadow: 0 3px 6px rgb(40 24 100 / .4); transition: translate .25s cubic-bezier(.3, 1.5, .5, 1) }
 .switch input:checked + i { background: #20822b }
-.switch input:checked + i::after { translate: 32px }
+.switch input:checked + i::after { translate: calc(32px * var(--onward)) }
 .switch input:focus-visible + i { outline: 3px solid var(--brand); outline-offset: 4px }
 .log { display: grid; align-content: start; margin-top: 16px }
 .log li { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; align-items: center; padding: 11px 2px; border-top: 1px solid #eee4ea; line-height: 1.35 }
@@ -670,7 +695,7 @@ legend { margin-bottom: 14px; padding: 0; font-weight: 700 }
   .off .line { mask: linear-gradient(#000 0 9%, transparent 9% 88%, #000 88%) }
   .air .switch { z-index: 2; margin: 0; padding: 16px 24px 12px; border-radius: 28px; background: var(--page) }
   .switch input { top: 16px }
-  .flight { left: 50%; top: 0; margin: 0 0 0 calc(var(--back, 0) * -22px) }
+  .flight { inset-inline: 50% auto; top: 0; margin: 0 0 0 calc(var(--back, 0) * -22px) }
   .log .empty { padding: 44px 0 }
   .made { grid-template-columns: 1fr; justify-items: center; text-align: center }
   .made .view { justify-content: center }
@@ -680,3 +705,15 @@ legend { margin-bottom: 14px; padding: 0; font-weight: 700 }
 
 /* Without scripts these have nothing to do. */
 @media (scripting: none) { .nap button, .player, .relay { display: none } }
+
+/* A clock and the day run from left to right in every language. */
+.stop time, .strip { direction: ltr }
+.strip :is(b, output) { unicode-bidi: plaintext }
+
+/* Headlines with longer words. */
+:root:lang(ru) { --fit: .74 }
+:root:lang(pt) { --fit: .82 }
+:root:lang(pl) { --fit: .92 }
+:root:lang(de) .family dl div { grid-template-columns: 156px 1fr }
+@media (max-width: 760px) { :root:lang(de) .family dl div { grid-template-columns: 1fr } }
+:root:lang(fi) { --fit: .92 }

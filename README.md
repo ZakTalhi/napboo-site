@@ -1,7 +1,7 @@
 # Napboo website
 
 Worker `napboo` serves napboo.com and napboo.co.uk and the corresponding www addresses.
-English, French and Spanish pages are generated from the product website source.
+The pages, in 18 languages, are generated from the product website source.
 
 ## Deployment
 
@@ -13,9 +13,14 @@ Preview locally with `npx wrangler dev --local --config wrangler.online.jsonc`. 
 static file preview supports browsing but cannot store signups.
 
 For updates, rebuild the site in the app repository. Copy the generated website
-into `public/` and the shared `newsletter.mjs` to this repository root. Keep
+into `public/` and the shared `newsletter.mjs` and `country.mjs` to this repository root. Keep
 the static files separate from Worker code and any credentials. Push to
 `main` and verify the Cloudflare Workers Builds check on the latest commit.
+
+`repository.mjs` in the app repository copies all of this, and it also writes the
+online config into `wrangler.live.jsonc`. While the site is offline, move that to
+`wrangler.online.jsonc` and copy `wrangler.paused.jsonc` over
+`wrangler.live.jsonc` again before you push.
 
 ## Release review
 
@@ -26,6 +31,13 @@ database ID to NEWS. Never share a newsletter database between products.
 At launch only, save the pause config, copy the reviewed live config to
 `wrangler.jsonc`, commit and push. Check the build, domains, signup and
 D1 binding. Restore the paused config to take the website offline again.
+
+## Languages
+
+Eighteen languages; Arabic and Urdu run from the right. The start address opens
+in the language of the visitor's country, from `country.mjs`. A language chosen
+on the page comes first and is remembered in the cookie `site-language`. Every
+other address stays as it is.
 
 ## Newsletter
 
