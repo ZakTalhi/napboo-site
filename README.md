@@ -13,7 +13,7 @@ Preview locally with `npx wrangler dev --local --config wrangler.online.jsonc`. 
 static file preview supports browsing but cannot store signups.
 
 For updates, rebuild the site in the app repository. Copy the generated website
-into `public/` and the shared `newsletter.mjs` and `country.mjs` to this repository root. Keep
+into `public/` and the shared `newsletter.mjs`, `country.mjs` and `prices.mjs` to this repository root. Keep
 the static files separate from Worker code and any credentials. Push to
 `main` and verify the Cloudflare Workers Builds check on the latest commit.
 
@@ -38,6 +38,14 @@ Eighteen languages; Arabic and Urdu run from the right. The start address opens
 in the language of the visitor's country, from `country.mjs`. A language chosen
 on the page comes first and is remembered in the cookie `site-language`. Every
 other address stays as it is.
+
+## Prices
+
+The price and the features of the paid plan come from Google Play Console, for
+the visitor's country, through `prices.mjs`. The Worker needs the secret
+`GOOGLE_PLAY_KEY` for that, set in Cloudflare and never in this repository. Without
+it the page names no price. The steps are in `apps/product-sites/README.md` of the
+app's repository, under Prices.
 
 ## Newsletter
 

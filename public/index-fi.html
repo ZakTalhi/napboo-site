@@ -179,25 +179,12 @@
  <div class="heading"><h2 id="plans">Kirjaaminen on aina ilmaista</h2><p>Plus on päiväkirjan jakamiseen ja pidemmälle taaksepäin katsomiseen.</p></div>
  <div class="plan-grid">
   <div class="plan"><h3>Ilmainen</h3><p>Kaikki, mitä päiväkirjan pitämiseen tarvitset.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Kaikenlaiset kirjaukset</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Terveys, kasvu ja rokotukset</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Muistutukset lääkkeistä, vastaanotoista ja rokotuksista</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Viimeiset 30 päivää aikajanalla, kalenterissa ja kaavioissa</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Yhteenveto vastaanotolle ja kaikkien tietojen vienti</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Ei mainoksia eikä mainosseurantaa</span></li></ul></div>
-  <div class="plan best"><h3>Napboo Plus</h3><p>Kaikki ilmaisversion sisältö, koko perheelle.</p><label class="market">Sovelluskaupan maa <select id="market" data-default="GB"><option value="GB">Iso-Britannia</option><option value="US">Yhdysvallat</option><option value="FR">Ranska</option><option value="ES">Espanja</option></select></label>
-  <div class="rates" data-region="GB">
-   <p><b>4,99 £</b> <span>/ kk</span><small>Kuukausittain · Yksi maksu kuukaudessa</small></p>
-   <p><b>49,99 £</b> <span>/ vuosi</span><small>Vuosittain · 4,17 £ kuukaudessa, laskutus vuosittain</small><em>Säästä 16 %</em></p>
-  </div>
-  <div class="rates" data-region="US" hidden>
-   <p><b>5,49 $</b> <span>/ kk</span><small>Kuukausittain · Yksi maksu kuukaudessa</small></p>
-   <p><b>54,99 $</b> <span>/ vuosi</span><small>Vuosittain · 4,58 $ kuukaudessa, laskutus vuosittain</small><em>Säästä 16 %</em></p>
-  </div>
-  <div class="rates" data-region="FR" hidden>
-   <p><b>5,99 €</b> <span>/ kk</span><small>Kuukausittain · Yksi maksu kuukaudessa</small></p>
-   <p><b>59,99 €</b> <span>/ vuosi</span><small>Vuosittain · 5,00 € kuukaudessa, laskutus vuosittain</small><em>Säästä 16 %</em></p>
-  </div>
-  <div class="rates" data-region="ES" hidden>
-   <p><b>5,99 €</b> <span>/ kk</span><small>Kuukausittain · Yksi maksu kuukaudessa</small></p>
-   <p><b>59,99 €</b> <span>/ vuosi</span><small>Vuosittain · 5,00 € kuukaudessa, laskutus vuosittain</small><em>Säästä 16 %</em></p>
+  <div class="plan best"><h3>Napboo Plus</h3><p>Kaikki ilmaisversion sisältö, koko perheelle.</p><div class="rates" hidden>
+   <p data-rate="monthly"><b></b> <span>/ kk</span><small>Kuukausittain · Yksi maksu kuukaudessa</small></p>
+   <p data-rate="yearly"><b></b> <span>/ vuosi</span><small data-say="Vuosittain · {price} kuukaudessa, laskutus vuosittain"></small><em data-say="Säästä {percent}"></em></p>
   </div><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Kutsu kumppani, isovanhemmat tai lastenhoitaja, jokainen omassa roolissaan</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Koko historiasi ja kuukausikaaviot</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Kaksitoista ääntä ja kehtolaulua sekä ajastin, joka häivyttää ne</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Seuraavan syötön arvioitu aika perusteluineen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Omat muistutukset ja viikkokooste</span></li></ul></div>
  </div>
- <p class="fine">Google Playn hinnat. Kauppa näyttää lopullisen hinnan ennen ostoa. Säästö verrattuna 12 kuukausimaksuun. Tilaus uusiutuu, kunnes peruutat sen sovelluskaupassa. Yksi tilaus riittää koko perheelle. Jos Plus päättyy, mitään ei poisteta.</p>
+ <p class="fine"><span data-priced hidden>Google Playn hinnat. Kauppa näyttää lopullisen hinnan ennen ostoa.</span> <span data-saving hidden>Säästö verrattuna 12 kuukausimaksuun.</span> <span data-unpriced>Google Play näyttää oman maasi hinnan ennen maksamista.</span> Tilaus uusiutuu, kunnes peruutat sen sovelluskaupassa. Yksi tilaus riittää koko perheelle. Jos Plus päättyy, mitään ei poisteta.</p>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap faq-grid">
  <div class="heading"><h2>Mitä vanhemmat kysyvät</h2><p>Jäikö jokin askarruttamaan?</p><a class="mail" href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>

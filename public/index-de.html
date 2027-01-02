@@ -179,25 +179,12 @@
  <div class="heading"><h2 id="plans">Eintragen bleibt immer gratis</h2><p>Plus ist dafür da, das Tagebuch zu teilen und weiter zurückzuschauen.</p></div>
  <div class="plan-grid">
   <div class="plan"><h3>Gratis</h3><p>Alles, was du für das Tagebuch brauchst.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Einträge jeder Art</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Gesundheit, Wachstum und Impfungen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Erinnerungen an Medikamente, Termine und Impfungen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Die letzten 30 Tage in Verlauf, Kalender und Diagrammen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Die Übersicht für den Termin und ein Export von allem</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Keine Werbung und keine Werbetracker</span></li></ul></div>
-  <div class="plan best"><h3>Napboo Plus</h3><p>Alles aus Gratis, für die ganze Familie.</p><label class="market">Land des Stores <select id="market" data-default="GB"><option value="GB">Vereinigtes Königreich</option><option value="US">Vereinigte Staaten</option><option value="FR">Frankreich</option><option value="ES">Spanien</option></select></label>
-  <div class="rates" data-region="GB">
-   <p><b>4,99 £</b> <span>/ Monat</span><small>Monatlich · Eine Zahlung pro Monat</small></p>
-   <p><b>49,99 £</b> <span>/ Jahr</span><small>Jährlich · 4,17 £ pro Monat, jährlich abgerechnet</small><em>16 % sparen</em></p>
-  </div>
-  <div class="rates" data-region="US" hidden>
-   <p><b>5,49 $</b> <span>/ Monat</span><small>Monatlich · Eine Zahlung pro Monat</small></p>
-   <p><b>54,99 $</b> <span>/ Jahr</span><small>Jährlich · 4,58 $ pro Monat, jährlich abgerechnet</small><em>16 % sparen</em></p>
-  </div>
-  <div class="rates" data-region="FR" hidden>
-   <p><b>5,99 €</b> <span>/ Monat</span><small>Monatlich · Eine Zahlung pro Monat</small></p>
-   <p><b>59,99 €</b> <span>/ Jahr</span><small>Jährlich · 5,00 € pro Monat, jährlich abgerechnet</small><em>16 % sparen</em></p>
-  </div>
-  <div class="rates" data-region="ES" hidden>
-   <p><b>5,99 €</b> <span>/ Monat</span><small>Monatlich · Eine Zahlung pro Monat</small></p>
-   <p><b>59,99 €</b> <span>/ Jahr</span><small>Jährlich · 5,00 € pro Monat, jährlich abgerechnet</small><em>16 % sparen</em></p>
+  <div class="plan best"><h3>Napboo Plus</h3><p>Alles aus Gratis, für die ganze Familie.</p><div class="rates" hidden>
+   <p data-rate="monthly"><b></b> <span>/ Monat</span><small>Monatlich · Eine Zahlung pro Monat</small></p>
+   <p data-rate="yearly"><b></b> <span>/ Jahr</span><small data-say="Jährlich · {price} pro Monat, jährlich abgerechnet"></small><em data-say="{percent} sparen"></em></p>
   </div><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Partner, Großeltern oder Kindermädchen einladen, mit Rollen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Der gesamte Verlauf und Diagramme pro Monat</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Zwölf Klänge und Schlaflieder, mit Timer, der sie sanft ausblendet</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Wann ungefähr die nächste Mahlzeit ansteht, mit Begründung</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Eigene Erinnerungen und ein Wochenrückblick</span></li></ul></div>
  </div>
- <p class="fine">Preise bei Google Play. Dein Store zeigt dir den endgültigen Preis vor dem Kauf. Ersparnis gegenüber 12 Monatszahlungen. Abos verlängern sich, bis du sie in deinem App-Store kündigst. Ein Abo gilt für die ganze Familie. Endet Plus, wird nichts gelöscht.</p>
+ <p class="fine"><span data-priced hidden>Preise bei Google Play. Dein Store zeigt dir den endgültigen Preis vor dem Kauf.</span> <span data-saving hidden>Ersparnis gegenüber 12 Monatszahlungen.</span> <span data-unpriced>Google Play zeigt dir den Preis in deinem Land, bevor du bezahlst.</span> Abos verlängern sich, bis du sie in deinem App-Store kündigst. Ein Abo gilt für die ganze Familie. Endet Plus, wird nichts gelöscht.</p>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap faq-grid">
  <div class="heading"><h2>Was Eltern fragen</h2><p>Hast du noch etwas auf dem Herzen?</p><a class="mail" href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>

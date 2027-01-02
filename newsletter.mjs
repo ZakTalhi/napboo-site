@@ -1,6 +1,8 @@
 // The Worker of a website: it takes the news sign-ups, opens the start page in
-// the visitor's language, and leaves everything else to the static files.
+// the visitor's language, tells it what Google Play charges there, and leaves
+// everything else to the static files.
 import { languages, startFor } from "./country.mjs";
+import { plansFor } from "./prices.mjs";
 
 const response = (status) => Response.json({accepted: status === 202}, {
   status, headers: { "Cache-Control": "no-store" }
@@ -18,6 +20,7 @@ export default {
       answer.headers.set("Cache-Control", "private, no-store");
       return answer;
     }
+    if (url.pathname === "/api/plans") return plansFor(request, env);
     if (url.pathname !== "/api/newsletter") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return response(405);
     if (request.headers.get("Origin") !== url.origin) return response(403);

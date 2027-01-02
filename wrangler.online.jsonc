@@ -3,6 +3,9 @@
   "compatibility_date": "2026-11-01",
   "main": "./newsletter.mjs",
   "preview_urls": false,
+  "vars": {
+    "GOOGLE_PLAY_APP": "com.napboo.app"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

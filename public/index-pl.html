@@ -179,25 +179,12 @@
  <div class="heading"><h2 id="plans">Zapisywanie jest darmowe na zawsze</h2><p>Plus jest po to, żeby dzielić się dziennikiem i sięgać dalej wstecz.</p></div>
  <div class="plan-grid">
   <div class="plan"><h3>Darmowy</h3><p>Wszystko, czego trzeba do prowadzenia dziennika.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Wszystkie rodzaje wpisów</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Zdrowie, wzrost i szczepienia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Przypomnienia o lekach, wizytach i szczepieniach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Ostatnie 30 dni w historii, kalendarzu i na wykresach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Podsumowanie na wizytę i eksport wszystkiego</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Bez reklam i bez reklamowego śledzenia</span></li></ul></div>
-  <div class="plan best"><h3>Napboo Plus</h3><p>Wszystko z planu Darmowego, dla całej rodziny.</p><label class="market">Kraj sklepu <select id="market" data-default="GB"><option value="GB">Wielka Brytania</option><option value="US">Stany Zjednoczone</option><option value="FR">Francja</option><option value="ES">Hiszpania</option></select></label>
-  <div class="rates" data-region="GB">
-   <p><b>4,99 £</b> <span>/ miesiąc</span><small>Miesięcznie · Jedna płatność co miesiąc</small></p>
-   <p><b>49,99 £</b> <span>/ rok</span><small>Rocznie · 4,17 £ miesięcznie, płatne raz w roku</small><em>Taniej o 16%</em></p>
-  </div>
-  <div class="rates" data-region="US" hidden>
-   <p><b>5,49 $</b> <span>/ miesiąc</span><small>Miesięcznie · Jedna płatność co miesiąc</small></p>
-   <p><b>54,99 $</b> <span>/ rok</span><small>Rocznie · 4,58 $ miesięcznie, płatne raz w roku</small><em>Taniej o 16%</em></p>
-  </div>
-  <div class="rates" data-region="FR" hidden>
-   <p><b>5,99 €</b> <span>/ miesiąc</span><small>Miesięcznie · Jedna płatność co miesiąc</small></p>
-   <p><b>59,99 €</b> <span>/ rok</span><small>Rocznie · 5,00 € miesięcznie, płatne raz w roku</small><em>Taniej o 16%</em></p>
-  </div>
-  <div class="rates" data-region="ES" hidden>
-   <p><b>5,99 €</b> <span>/ miesiąc</span><small>Miesięcznie · Jedna płatność co miesiąc</small></p>
-   <p><b>59,99 €</b> <span>/ rok</span><small>Rocznie · 5,00 € miesięcznie, płatne raz w roku</small><em>Taniej o 16%</em></p>
+  <div class="plan best"><h3>Napboo Plus</h3><p>Wszystko z planu Darmowego, dla całej rodziny.</p><div class="rates" hidden>
+   <p data-rate="monthly"><b></b> <span>/ miesiąc</span><small>Miesięcznie · Jedna płatność co miesiąc</small></p>
+   <p data-rate="yearly"><b></b> <span>/ rok</span><small data-say="Rocznie · {price} miesięcznie, płatne raz w roku"></small><em data-say="Taniej o {percent}"></em></p>
   </div><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Zaproszenia dla partnera, dziadków lub niani, z rolami</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Cała historia i wykresy miesięczne</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Dwanaście dźwięków i kołysanek, z minutnikiem, który je wycisza</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Przybliżona pora następnego karmienia, z uzasadnieniem</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Własne przypomnienia i podsumowanie tygodnia</span></li></ul></div>
  </div>
- <p class="fine">Ceny z Google Play. Ostateczną cenę zobaczysz w swoim sklepie przed zakupem. Oszczędność w porównaniu z 12 płatnościami miesięcznymi. Subskrypcja odnawia się, dopóki nie anulujesz jej w sklepie z aplikacjami. Jedna subskrypcja obejmuje całą rodzinę. Gdy Plus się skończy, nic nie zostanie usunięte.</p>
+ <p class="fine"><span data-priced hidden>Ceny z Google Play. Ostateczną cenę zobaczysz w swoim sklepie przed zakupem.</span> <span data-saving hidden>Oszczędność w porównaniu z 12 płatnościami miesięcznymi.</span> <span data-unpriced>Cenę w swoim kraju zobaczysz w Google Play przed zapłatą.</span> Subskrypcja odnawia się, dopóki nie anulujesz jej w sklepie z aplikacjami. Jedna subskrypcja obejmuje całą rodzinę. Gdy Plus się skończy, nic nie zostanie usunięte.</p>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap faq-grid">
  <div class="heading"><h2>O to pytają rodzice</h2><p>Masz inne pytanie?</p><a class="mail" href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>

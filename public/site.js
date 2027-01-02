@@ -96,16 +96,45 @@ picture.addEventListener(
   { passive: true },
 );
 
-const market = one("#market");
-if (market) {
-  const selectMarket = () => {
-    for (const cards of all("[data-region]")) cards.hidden = cards.dataset.region !== market.value;
+// The plan as Google Play has it: its price in the visitor's country and what it
+// includes (prices.mjs). Until the Worker answers, or where Google sells none, the
+// page says that the store shows the price, and keeps its own list.
+function showPrices({ country, currency, monthly, yearly }) {
+  // Written the country's way, where its own dollar is a plain $. From the right, a
+  // price is written as in English and kept in one piece.
+  const written = (value, how) => {
+    const said = new Intl.NumberFormat((onward > 0 ? active : "en") + "-" + country, how).format(value);
+    return onward > 0 ? said : "\u2066" + said + "\u2069";
   };
-  // Prices were checked in these countries only. France stands in for the others with the euro.
-  market.value = { fr: "FR", es: "ES", de: "FR", nl: "FR", fi: "FR" }[active] ?? market.dataset.default;
-  market.addEventListener("change", selectMarket);
-  selectMarket();
+  const money = (value) => written(value, { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" });
+  for (const [period, amount] of Object.entries({ monthly, yearly })) {
+    const rate = one('[data-rate="' + period + '"]');
+    rate.hidden = !amount;
+    if (amount) rate.querySelector("b").textContent = money(amount);
+  }
+  const say = (place, key, value) => (place.textContent = place.dataset.say.replace("{" + key + "}", value));
+  if (yearly) say(one(".rates [data-say]"), "price", money(yearly / 12));
+  const saved = monthly && yearly ? Math.floor(100 * (1 - yearly / (monthly * 12))) / 100 : 0;
+  one(".rates em").hidden = one("[data-saving]").hidden = saved <= 0;
+  if (saved > 0) say(one(".rates em"), "percent", written(saved, { style: "percent" }));
+  one(".rates").hidden = one("[data-priced]").hidden = false;
+  one("[data-unpriced]").hidden = true;
 }
+async function askGooglePlay() {
+  const answer = await fetch("/api/plans?language=" + active, { signal: AbortSignal.timeout(12000) });
+  if (!answer.ok) return;
+  const plan = await answer.json();
+  if (plan.benefits) {
+    const list = one(".plan.best .ticks");
+    list.replaceChildren(...plan.benefits.map((benefit) => {
+      const point = list.firstElementChild.cloneNode(true);
+      point.querySelector("span").textContent = benefit;
+      return point;
+    }));
+  }
+  if (plan.monthly || plan.yearly) showPrices(plan);
+}
+if (["https:", "http:"].includes(location.protocol)) askGooglePlay().catch(() => {});
 
 const signup = one("#signup");
 signup.addEventListener("submit", async event => {

@@ -179,25 +179,12 @@
  <div class="heading"><h2 id="plans">Kayıt tutmak hep ücretsiz</h2><p>Plus, kaydı paylaşmak ve daha geriye bakmak için.</p></div>
  <div class="plan-grid">
   <div class="plan"><h3>Ücretsiz</h3><p>Kayıt tutmak için gereken her şey.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Her türden kayıt</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Sağlık, büyüme ve aşılar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>İlaç, randevu ve aşı hatırlatıcıları</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Geçmişte, takvimde ve grafiklerde son 30 gün</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Randevu özeti ve her şeyi dışa aktarma</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Reklam yok, reklam izleyicisi yok</span></li></ul></div>
-  <div class="plan best"><h3>Napboo Plus</h3><p>Ücretsiz plandaki her şey, bütün aile için.</p><label class="market">Mağaza bölgesi <select id="market" data-default="GB"><option value="GB">Birleşik Krallık</option><option value="US">Amerika Birleşik Devletleri</option><option value="FR">Fransa</option><option value="ES">İspanya</option></select></label>
-  <div class="rates" data-region="GB">
-   <p><b>£4,99</b> <span>/ ay</span><small>Aylık · Her ay tek ödeme</small></p>
-   <p><b>£49,99</b> <span>/ yıl</span><small>Yıllık · Ayda £4,17, yıllık ödemeyle</small><em>%16 tasarruf</em></p>
-  </div>
-  <div class="rates" data-region="US" hidden>
-   <p><b>$5,49</b> <span>/ ay</span><small>Aylık · Her ay tek ödeme</small></p>
-   <p><b>$54,99</b> <span>/ yıl</span><small>Yıllık · Ayda $4,58, yıllık ödemeyle</small><em>%16 tasarruf</em></p>
-  </div>
-  <div class="rates" data-region="FR" hidden>
-   <p><b>€5,99</b> <span>/ ay</span><small>Aylık · Her ay tek ödeme</small></p>
-   <p><b>€59,99</b> <span>/ yıl</span><small>Yıllık · Ayda €5,00, yıllık ödemeyle</small><em>%16 tasarruf</em></p>
-  </div>
-  <div class="rates" data-region="ES" hidden>
-   <p><b>€5,99</b> <span>/ ay</span><small>Aylık · Her ay tek ödeme</small></p>
-   <p><b>€59,99</b> <span>/ yıl</span><small>Yıllık · Ayda €5,00, yıllık ödemeyle</small><em>%16 tasarruf</em></p>
+  <div class="plan best"><h3>Napboo Plus</h3><p>Ücretsiz plandaki her şey, bütün aile için.</p><div class="rates" hidden>
+   <p data-rate="monthly"><b></b> <span>/ ay</span><small>Aylık · Her ay tek ödeme</small></p>
+   <p data-rate="yearly"><b></b> <span>/ yıl</span><small data-say="Yıllık · Ayda {price}, yıllık ödemeyle"></small><em data-say="{percent} tasarruf"></em></p>
   </div><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Eşinizi, büyükanne ve dedeleri veya bakıcıyı rolleriyle davet edin</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Bütün geçmişiniz ve aylık grafikler</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>On iki ses ve ninni, sesi yavaşça kısan zamanlayıcıyla</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Sonraki beslenmenin yaklaşık zamanı, nedeniyle birlikte</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12l5 5L20 6"/></svg><span>Kendi hatırlatıcılarınız ve haftalık özet</span></li></ul></div>
  </div>
- <p class="fine">Google Play fiyatları. Kesin fiyat, satın almadan önce mağazada görünür. Tasarruf, 12 aylık ödemeye göre hesaplanır. Abonelikler, uygulama mağazasından iptal edilene kadar yenilenir. Tek abonelik ailedeki herkesi kapsar. Plus biterse hiçbir şey silinmez.</p>
+ <p class="fine"><span data-priced hidden>Google Play fiyatları. Kesin fiyat, satın almadan önce mağazada görünür.</span> <span data-saving hidden>Tasarruf, 12 aylık ödemeye göre hesaplanır.</span> <span data-unpriced>Google Play, ödemeden önce ülkendeki fiyatı gösterir.</span> Abonelikler, uygulama mağazasından iptal edilene kadar yenilenir. Tek abonelik ailedeki herkesi kapsar. Plus biterse hiçbir şey silinmez.</p>
 </div></section>
 <section class="band faq" id="faq"><div class="wrap faq-grid">
  <div class="heading"><h2>Anne babaların soruları</h2><p>Başka bir soru mu var?</p><a class="mail" href="mailto:support@napboo.com">support@napboo.com <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
